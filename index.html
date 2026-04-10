@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תחקיר 12 צעדים — דרמה</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 2px solid #6c63ff;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #a8a4e6;
+            font-size: 1.1rem;
+        }
+
+        .progress-bar-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #444;
+        }
+
+        .progress-bar {
+            width: 100%;
+            max-width: 600px;
+            height: 20px;
+            background: #1a1a2e;
+            border-radius: 10px;
+            margin: 0.5rem auto;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6c63ff, #48c6ef);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            color: #a8a4e6;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            border-color: #6c63ff;
+            box-shadow: 0 4px 20px rgba(108, 99, 255, 0.2);
+        }
+
+        .step-card.completed {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.08);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            user-select: none;
+            gap: 1rem;
+        }
+
+        .step-number {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6c63ff, #48c6ef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .step-card.completed .step-number {
+            background: linear-gradient(135deg, #4caf50, #81c784);
+        }
+
+        .step-title {
+            flex: 1;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .step-toggle {
+            font-size: 1.5rem;
+            color: #6c63ff;
+            transition: transform 0.3s ease;
+        }
+
+        .step-card.open .step-toggle {
+            transform: rotate(180deg);
+        }
+
+        .step-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .step-card.open .step-body {
+            max-height: 1000px;
+        }
+
+        .step-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .step-description {
+            color: #b0b0b0;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .step-drama {
+            background: rgba(108, 99, 255, 0.1);
+            border-right: 3px solid #6c63ff;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1rem;
+        }
+
+        .step-drama h4 {
+            color: #a8a4e6;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-drama p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .notes-area {
+            width: 100%;
+            min-height: 80px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: #e0e0e0;
+            padding: 0.8rem;
+            font-size: 0.95rem;
+            resize: vertical;
+            font-family: inherit;
+            direction: rtl;
+            margin-bottom: 0.8rem;
+        }
+
+        .notes-area:focus {
+            outline: none;
+            border-color: #6c63ff;
+        }
+
+        .notes-area::placeholder {
+            color: #666;
+        }
+
+        .btn-complete {
+            background: linear-gradient(135deg, #6c63ff, #48c6ef);
+            color: #fff;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-complete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+        }
+
+        .step-card.completed .btn-complete {
+            background: linear-gradient(135deg, #4caf50, #81c784);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            .step-header {
+                padding: 1rem;
+            }
+            .step-content {
+                padding: 0 1rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>תחקיר 12 צעדים</h1>
+        <p>מסע של שינוי דרך דרמה ותיאטרון</p>
+    </header>
+
+    <div class="progress-bar-container">
+        <div class="progress-text">התקדמות: <span id="progress-count">0</span> / 12 צעדים הושלמו</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <div class="container" id="steps-container"></div>
+
+    <footer>
+        תחקיר 12 צעדים — דרמה | ניתן להשתמש מכל מכשיר
+    </footer>
+
+    <script>
+        const stepsData = [
+            {
+                title: "צעד 1 — הודאה",
+                description: "הודינו שאנחנו חסרי אונים מול הבעיה — שחיינו יצאו משליטה.",
+                drama: "תרגיל דרמה: עמדו מול המראה הדמיוני. דברו בקול רם על הרגע שבו הרגשתם לראשונה שאיבדתם שליטה. תנו לגוף לבטא את מה שהמילים לא יכולות."
+            },
+            {
+                title: "צעד 2 — אמונה",
+                description: "האמנו שכוח גדול מאיתנו יכול להחזיר אותנו לשפיות.",
+                drama: "תרגיל דרמה: צרו דיאלוג בין 'האני הפגוע' ל'האני המאמין'. תנו לכל צד לדבר. הקשיבו לשניהם."
+            },
+            {
+                title: "צעד 3 — החלטה",
+                description: "קיבלנו החלטה למסור את רצוננו ואת חיינו לטיפולו של אלוהים כפי שאנו מבינים אותו.",
+                drama: "תרגיל דרמה: כתבו מונולוג של הרגע שבו מקבלים החלטה. מה הקול הפנימי אומר? מה מפחיד? מה משחרר?"
+            },
+            {
+                title: "צעד 4 — חשבון נפש",
+                description: "ערכנו חשבון נפש מוסרי יסודי וללא פחד של עצמנו.",
+                drama: "תרגיל דרמה: ציירו על הבמה את 'מפת החיים' שלכם. כל פינה מייצגת תקופה. הציגו כל תקופה בתנועה אחת ומשפט אחד."
+            },
+            {
+                title: "צעד 5 — הודאה",
+                description: "הודינו בפני אלוהים, בפני עצמנו ובפני אדם אחר במהות המדויקת של טעויותינו.",
+                drama: "תרגיל דרמה: שבו מול כיסא ריק. דמיינו שיושב בו מישהו שסומכים עליו. ספרו לו את מה שלא סיפרתם לאף אחד."
+            },
+            {
+                title: "צעד 6 — מוכנות",
+                description: "היינו מוכנים לחלוטין לכך שאלוהים יסיר את כל פגמי האופי הללו.",
+                drama: "תרגיל דרמה: כתבו כל 'פגם' על פתק נפרד. הניחו אותם על הרצפה. עברו ביניהם, הרימו כל אחד, אמרו בקול: 'אני מוכן/ה לשחרר את ___'."
+            },
+            {
+                title: "צעד 7 — ענווה",
+                description: "ביקשנו ממנו בענווה להסיר את חסרונותינו.",
+                drama: "תרגיל דרמה: מצאו תנוחה גופנית שמבטאת ענווה עבורכם. החזיקו בה דקה. שימו לב מה עולה — מחשבות, רגשות, זיכרונות."
+            },
+            {
+                title: "צעד 8 — רשימה",
+                description: "ערכנו רשימה של כל האנשים שפגענו בהם, והיינו מוכנים לתקן את הנזק שנגרם לכולם.",
+                drama: "תרגיל דרמה: הציבו כיסאות במעגל. כל כיסא מייצג אדם שפגעתם בו. עברו מכיסא לכיסא ואמרו משפט אחד לכל אחד."
+            },
+            {
+                title: "צעד 9 — תיקון",
+                description: "תיקנו באופן ישיר את הנזק שגרמנו לאנשים אלו בכל מקום שאפשר, אלא כשהדבר עלול לפגוע בהם או באחרים.",
+                drama: "תרגיל דרמה: כתבו סצנה קצרה של 'שיחת הפיוס'. שחקו אותה פעמיים — פעם כפי שדמיינתם, ופעם כפי שהיא באמת עשויה להתרחש."
+            },
+            {
+                title: "צעד 10 — המשך חשבון נפש",
+                description: "המשכנו לערוך חשבון נפש אישי, וכשטעינו הודינו בכך מיד.",
+                drama: "תרגיל דרמה: בסוף כל יום, עמדו דקה ועשו 'סריקת גוף דרמטית' — איפה בגוף מרגישים מתח? אשמה? גאווה? תנו לזה תנועה."
+            },
+            {
+                title: "צעד 11 — התבוננות",
+                description: "ביקשנו באמצעות תפילה ומדיטציה לשפר את המגע המודע שלנו עם אלוהים, ביקשנו רק לדעת את רצונו עבורנו ואת הכוח לקיים אותו.",
+                drama: "תרגיל דרמה: שכבו על הרצפה, עיניים עצומות. דמיינו את הבמה של חייכם ממעוף הציפור. מה רואים? מה הדמות שלכם עושה?"
+            },
+            {
+                title: "צעד 12 — שליחות",
+                description: "לאחר שחווינו התעוררות רוחנית כתוצאה מצעדים אלה, ניסינו להעביר את המסר הזה לאחרים ולתרגל עקרונות אלה בכל ענייננו.",
+                drama: "תרגיל דרמה: כתבו מכתב ל'אני העתידי' או ל'מישהו שעדיין בתוך זה'. קראו אותו בקול. זו ההצגה האחרונה — וגם הראשונה של המסע הבא."
+            }
+        ];
+
+        const STORAGE_KEY = '12-steps-drama-progress';
+
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : {};
+            } catch {
+                return {};
+            }
+        }
+
+        function saveProgress(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function updateProgressBar(progress) {
+            const completed = Object.values(progress).filter(s => s.completed).length;
+            document.getElementById('progress-count').textContent = completed;
+            document.getElementById('progress-fill').style.width = `${(completed / 12) * 100}%`;
+        }
+
+        function renderSteps() {
+            const container = document.getElementById('steps-container');
+            const progress = loadProgress();
+
+            stepsData.forEach((step, index) => {
+                const stepNum = index + 1;
+                const stepProgress = progress[stepNum] || { completed: false, notes: '' };
+
+                const card = document.createElement('div');
+                card.className = `step-card${stepProgress.completed ? ' completed' : ''}`;
+                card.innerHTML = `
+                    <div class="step-header" onclick="toggleStep(this)">
+                        <div class="step-number">${stepProgress.completed ? '&#10003;' : stepNum}</div>
+                        <div class="step-title">${step.title}</div>
+                        <div class="step-toggle">&#9660;</div>
+                    </div>
+                    <div class="step-body">
+                        <div class="step-content">
+                            <p class="step-description">${step.description}</p>
+                            <div class="step-drama">
+                                <h4>תרגיל דרמה</h4>
+                                <p>${step.drama}</p>
+                            </div>
+                            <textarea class="notes-area" placeholder="כתבו כאן את ההערות, התובנות והרגשות שלכם..."
+                                data-step="${stepNum}"
+                                oninput="saveNotes(this)">${stepProgress.notes || ''}</textarea>
+                            <button class="btn-complete" onclick="toggleComplete(${stepNum}, this)">
+                                ${stepProgress.completed ? 'הושלם &#10003;' : 'סמן כהושלם'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateProgressBar(progress);
+        }
+
+        function toggleStep(header) {
+            const card = header.parentElement;
+            card.classList.toggle('open');
+        }
+
+        function toggleComplete(stepNum, btn) {
+            const progress = loadProgress();
+            if (!progress[stepNum]) progress[stepNum] = { completed: false, notes: '' };
+            progress[stepNum].completed = !progress[stepNum].completed;
+            saveProgress(progress);
+
+            const card = btn.closest('.step-card');
+            const numberEl = card.querySelector('.step-number');
+
+            if (progress[stepNum].completed) {
+                card.classList.add('completed');
+                btn.textContent = 'הושלם \u2713';
+                numberEl.innerHTML = '&#10003;';
+            } else {
+                card.classList.remove('completed');
+                btn.textContent = 'סמן כהושלם';
+                numberEl.textContent = stepNum;
+            }
+
+            updateProgressBar(progress);
+        }
+
+        function saveNotes(textarea) {
+            const stepNum = textarea.dataset.step;
+            const progress = loadProgress();
+            if (!progress[stepNum]) progress[stepNum] = { completed: false, notes: '' };
+            progress[stepNum].notes = textarea.value;
+            saveProgress(progress);
+        }
+
+        renderSteps();
+    </script>
+</body>
+</html>
