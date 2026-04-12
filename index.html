@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>תזכורות</title>
+    <style>
+      :root {
+        --bg: #f5f4ef;
+        --card: #ffffff;
+        --ink: #1f2937;
+        --muted: #6b7280;
+        --accent: #6d28d9;
+        --accent-hover: #5b21b6;
+        --danger: #dc2626;
+        --border: #e5e7eb;
+        --done: #9ca3af;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Heebo", "Rubik",
+          Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        padding: 24px 16px 48px;
+        line-height: 1.5;
+      }
+
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      h1 {
+        font-size: 28px;
+        margin: 0 0 4px;
+        font-weight: 700;
+      }
+
+      header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      input[type="text"],
+      input[type="datetime-local"] {
+        flex: 1;
+        min-width: 0;
+        font: inherit;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+      }
+
+      input[type="text"]:focus,
+      input[type="datetime-local"]:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+        border-color: transparent;
+      }
+
+      button {
+        font: inherit;
+        font-weight: 600;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+
+      button:hover {
+        background: var(--accent-hover);
+      }
+
+      button:disabled {
+        background: #c4b5fd;
+        cursor: not-allowed;
+      }
+
+      .list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px;
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .item.done .text {
+        text-decoration: line-through;
+        color: var(--done);
+      }
+
+      .item.done .due {
+        color: var(--done);
+      }
+
+      .check {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        margin-top: 2px;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      .content {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .text {
+        word-wrap: break-word;
+      }
+
+      .due {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      .due.overdue {
+        color: var(--danger);
+        font-weight: 600;
+      }
+
+      .delete {
+        background: none;
+        color: var(--muted);
+        padding: 4px 8px;
+        font-size: 20px;
+        line-height: 1;
+        align-self: flex-start;
+      }
+
+      .delete:hover {
+        background: #fee2e2;
+        color: var(--danger);
+      }
+
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 32px 16px;
+      }
+
+      .summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+        margin: 16px 4px 8px;
+      }
+
+      .clear-done {
+        background: none;
+        color: var(--muted);
+        font-size: 13px;
+        padding: 4px 8px;
+        font-weight: 500;
+      }
+
+      .clear-done:hover {
+        background: #fee2e2;
+        color: var(--danger);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>תזכורות</h1>
+        <p>נשמר אוטומטית בדפדפן הזה</p>
+      </header>
+
+      <section class="card">
+        <form id="add-form">
+          <input
+            type="text"
+            id="text-input"
+            placeholder="מה לזכור?"
+            autocomplete="off"
+            required
+            maxlength="500"
+          />
+          <div class="row">
+            <input type="datetime-local" id="date-input" />
+            <button type="submit">הוסף</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="summary" id="summary" hidden>
+        <span id="count"></span>
+        <button type="button" class="clear-done" id="clear-done">
+          מחק את מה שבוצע
+        </button>
+      </div>
+
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="empty">אין עדיין תזכורות. תוסיף אחת למעלה ☝️</p>
+    </main>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "reminders/v1";
+        const form = document.getElementById("add-form");
+        const textInput = document.getElementById("text-input");
+        const dateInput = document.getElementById("date-input");
+        const list = document.getElementById("list");
+        const empty = document.getElementById("empty");
+        const summary = document.getElementById("summary");
+        const countEl = document.getElementById("count");
+        const clearDoneBtn = document.getElementById("clear-done");
+
+        let reminders = load();
+
+        function load() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+          } catch {
+            return [];
+          }
+        }
+
+        function save() {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(reminders));
+        }
+
+        function formatDue(iso) {
+          if (!iso) return "";
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return "";
+          return d.toLocaleString("he-IL", {
+            weekday: "short",
+            day: "numeric",
+            month: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+        }
+
+        function isOverdue(iso) {
+          if (!iso) return false;
+          return new Date(iso).getTime() < Date.now();
+        }
+
+        function render() {
+          list.innerHTML = "";
+
+          // Sort: undone first, then by due date (earliest first), then by created
+          const sorted = [...reminders].sort((a, b) => {
+            if (a.done !== b.done) return a.done ? 1 : -1;
+            if (a.due && b.due) return a.due.localeCompare(b.due);
+            if (a.due) return -1;
+            if (b.due) return 1;
+            return a.created - b.created;
+          });
+
+          for (const r of sorted) {
+            const li = document.createElement("li");
+            li.className = "item" + (r.done ? " done" : "");
+
+            const check = document.createElement("input");
+            check.type = "checkbox";
+            check.className = "check";
+            check.checked = r.done;
+            check.setAttribute("aria-label", "סמן כבוצע");
+            check.addEventListener("change", () => {
+              r.done = check.checked;
+              save();
+              render();
+            });
+
+            const content = document.createElement("div");
+            content.className = "content";
+
+            const text = document.createElement("div");
+            text.className = "text";
+            text.textContent = r.text;
+            content.appendChild(text);
+
+            if (r.due) {
+              const due = document.createElement("div");
+              due.className = "due" + (!r.done && isOverdue(r.due) ? " overdue" : "");
+              due.textContent = formatDue(r.due);
+              content.appendChild(due);
+            }
+
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "delete";
+            del.textContent = "×";
+            del.setAttribute("aria-label", "מחק");
+            del.addEventListener("click", () => {
+              reminders = reminders.filter((x) => x.id !== r.id);
+              save();
+              render();
+            });
+
+            li.appendChild(check);
+            li.appendChild(content);
+            li.appendChild(del);
+            list.appendChild(li);
+          }
+
+          const total = reminders.length;
+          const done = reminders.filter((r) => r.done).length;
+          empty.hidden = total > 0;
+          summary.hidden = total === 0;
+          countEl.textContent = `${total - done} פתוחות · ${done} בוצעו`;
+          clearDoneBtn.hidden = done === 0;
+        }
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = textInput.value.trim();
+          if (!text) return;
+          reminders.push({
+            id: crypto.randomUUID
+              ? crypto.randomUUID()
+              : String(Date.now()) + Math.random(),
+            text,
+            due: dateInput.value || null,
+            done: false,
+            created: Date.now(),
+          });
+          save();
+          textInput.value = "";
+          dateInput.value = "";
+          textInput.focus();
+          render();
+        });
+
+        clearDoneBtn.addEventListener("click", () => {
+          reminders = reminders.filter((r) => !r.done);
+          save();
+          render();
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
