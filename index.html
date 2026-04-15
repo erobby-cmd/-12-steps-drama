@@ -226,6 +226,231 @@
             font-size: 0.85rem;
         }
 
+        /* Meeting Content Button */
+        .header-actions {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-meeting {
+            background: linear-gradient(135deg, #6c63ff, #48c6ef);
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-meeting:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.5);
+        }
+
+        .btn-meeting.has-content {
+            background: linear-gradient(135deg, #4caf50, #81c784);
+        }
+
+        .btn-settings {
+            background: rgba(255,255,255,0.1);
+            color: #a8a4e6;
+            border: 1px solid rgba(108,99,255,0.4);
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .btn-settings:hover {
+            background: rgba(108,99,255,0.2);
+            color: #fff;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #1a1a2e;
+            border: 1px solid #6c63ff;
+            border-radius: 16px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 580px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-box h2 {
+            color: #a8a4e6;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .modal-box p {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .modal-textarea {
+            width: 100%;
+            min-height: 200px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: #e0e0e0;
+            padding: 1rem;
+            font-size: 1rem;
+            resize: vertical;
+            font-family: inherit;
+            direction: rtl;
+            line-height: 1.7;
+        }
+
+        .modal-textarea:focus {
+            outline: none;
+            border-color: #6c63ff;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #6c63ff, #48c6ef);
+            color: #fff;
+            border: none;
+            padding: 0.7rem 1.6rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: #888;
+            border: 1px solid #444;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-cancel:hover { color: #fff; border-color: #888; }
+
+        .meeting-indicator {
+            background: rgba(76,175,80,0.15);
+            border: 1px solid rgba(76,175,80,0.4);
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            margin-bottom: 1rem;
+            color: #81c784;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Character Dialogue Button */
+        .btn-dialogue {
+            background: transparent;
+            color: #a8a4e6;
+            border: 1px solid rgba(108,99,255,0.4);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: inherit;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-dialogue:hover {
+            background: rgba(108,99,255,0.2);
+            color: #fff;
+            border-color: #6c63ff;
+        }
+
+        .dialogue-output {
+            background: rgba(108,99,255,0.08);
+            border: 1px solid rgba(108,99,255,0.25);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 0.8rem;
+            color: #c5c0f0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            direction: rtl;
+            text-align: right;
+            display: none;
+        }
+
+        .dialogue-output.visible {
+            display: block;
+        }
+
+        .dialogue-loading {
+            color: #6c63ff;
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .dialogue-loading.visible { display: block; }
+
+        /* API key input */
+        .api-key-input {
+            width: 100%;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: #e0e0e0;
+            padding: 0.7rem 1rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            direction: ltr;
+            margin-bottom: 0.8rem;
+        }
+
+        .api-key-input:focus { outline: none; border-color: #6c63ff; }
+
         @media (max-width: 600px) {
             header h1 {
                 font-size: 1.8rem;
@@ -243,7 +468,39 @@
     <header>
         <h1>תחקיר 12 צעדים</h1>
         <p>מסע של שינוי דרך דרמה ותיאטרון</p>
+        <div class="header-actions">
+            <button class="btn-meeting" id="meeting-btn" onclick="openMeetingModal()">
+                📋 תוכן מהפגישות
+            </button>
+            <button class="btn-settings" onclick="openSettingsModal()">⚙ הגדרות</button>
+        </div>
     </header>
+
+    <!-- Meeting Content Modal -->
+    <div class="modal-overlay" id="meeting-modal">
+        <div class="modal-box">
+            <h2>📋 תוכן מהפגישות</h2>
+            <p>הזן כאן תוכן, תובנות וחומרים מהפגישות הטיפוליות. הטקסט יישמר וישפיע על הסיפורים והדיאלוגים של כל הדמויות בכל 12 הצעדים.</p>
+            <textarea class="modal-textarea" id="meeting-text" placeholder="הזן כאן תוכן מהפגישות...&#10;&#10;לדוגמה:&#10;- נושאים שעלו בפגישה&#10;- דמויות מרכזיות&#10;- קונפליקטים&#10;- תובנות&#10;- ציטוטים משמעותיים"></textarea>
+            <div class="modal-actions">
+                <button class="btn-save" onclick="saveMeetingContent()">שמור ✓</button>
+                <button class="btn-cancel" onclick="closeMeetingModal()">סגור</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-box">
+            <h2>⚙ הגדרות</h2>
+            <p>מפתח Anthropic API נדרש כדי לייצר דיאלוגים וסיפורים לדמויות עם AI. המפתח נשמר רק בדפדפן שלך.</p>
+            <input class="api-key-input" type="password" id="api-key-input" placeholder="sk-ant-..." />
+            <div class="modal-actions">
+                <button class="btn-save" onclick="saveApiKey()">שמור ✓</button>
+                <button class="btn-cancel" onclick="closeSettingsModal()">סגור</button>
+            </div>
+        </div>
+    </div>
 
     <div class="progress-bar-container">
         <div class="progress-text">התקדמות: <span id="progress-count">0</span> / 12 צעדים הושלמו</div>
@@ -323,26 +580,130 @@
         ];
 
         const STORAGE_KEY = '12-steps-drama-progress';
+        const MEETING_KEY = '12-steps-meeting-content';
+        const API_KEY_KEY = '12-steps-api-key';
 
+        // ── Storage helpers ──────────────────────────────────────────
         function loadProgress() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                return saved ? JSON.parse(saved) : {};
-            } catch {
-                return {};
-            }
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
         }
+        function saveProgress(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+        function getMeetingContent() { return localStorage.getItem(MEETING_KEY) || ''; }
+        function getApiKey() { return localStorage.getItem(API_KEY_KEY) || ''; }
 
-        function saveProgress(data) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        }
-
+        // ── Progress bar ─────────────────────────────────────────────
         function updateProgressBar(progress) {
             const completed = Object.values(progress).filter(s => s.completed).length;
             document.getElementById('progress-count').textContent = completed;
             document.getElementById('progress-fill').style.width = `${(completed / 12) * 100}%`;
         }
 
+        // ── Meeting content modal ────────────────────────────────────
+        function openMeetingModal() {
+            document.getElementById('meeting-text').value = getMeetingContent();
+            document.getElementById('meeting-modal').classList.add('open');
+        }
+        function closeMeetingModal() {
+            document.getElementById('meeting-modal').classList.remove('open');
+        }
+        function saveMeetingContent() {
+            const text = document.getElementById('meeting-text').value.trim();
+            localStorage.setItem(MEETING_KEY, text);
+            updateMeetingBtn();
+            closeMeetingModal();
+        }
+        function updateMeetingBtn() {
+            const btn = document.getElementById('meeting-btn');
+            const has = !!getMeetingContent();
+            btn.classList.toggle('has-content', has);
+            btn.textContent = has ? '📋 תוכן מהפגישות ✓' : '📋 תוכן מהפגישות';
+        }
+
+        // ── Settings modal ───────────────────────────────────────────
+        function openSettingsModal() {
+            document.getElementById('api-key-input').value = getApiKey();
+            document.getElementById('settings-modal').classList.add('open');
+        }
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.remove('open');
+        }
+        function saveApiKey() {
+            localStorage.setItem(API_KEY_KEY, document.getElementById('api-key-input').value.trim());
+            closeSettingsModal();
+        }
+
+        // Close modals on overlay click
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                e.target.classList.remove('open');
+            }
+        });
+
+        // ── AI: Generate character dialogue ──────────────────────────
+        async function generateDialogue(stepNum, btn) {
+            const apiKey = getApiKey();
+            if (!apiKey) {
+                openSettingsModal();
+                return;
+            }
+            const step = stepsData[stepNum - 1];
+            const meetingContent = getMeetingContent();
+            const progress = loadProgress();
+            const userNotes = (progress[stepNum] || {}).notes || '';
+
+            const loadingEl = document.getElementById(`loading-${stepNum}`);
+            const outputEl = document.getElementById(`dialogue-${stepNum}`);
+
+            btn.disabled = true;
+            loadingEl.classList.add('visible');
+            outputEl.classList.remove('visible');
+            outputEl.textContent = '';
+
+            const meetingContext = meetingContent
+                ? `\n\n== תוכן מהפגישות ==\n${meetingContent}`
+                : '';
+            const notesContext = userNotes
+                ? `\n\n== הערות המשתתף לצעד זה ==\n${userNotes}`
+                : '';
+
+            const prompt = `אתה סוכן דרמה-תרפיה עבור תוכנית 12 הצעדים.
+כרגע אנחנו בצעד ${stepNum}: "${step.title}".
+תיאור הצעד: ${step.description}
+תרגיל הדרמה: ${step.drama}${meetingContext}${notesContext}
+
+כתוב דיאלוג קצר ועמוק (5-8 שורות) בין שתי דמויות — "האני הישן" ו"האני המחפש שינוי" — המתייחס לצעד זה.
+הדיאלוג צריך לשקף את הנושאים שעלו בפגישות ואת ההערות הנ"ל.
+כתוב בעברית, בסגנון תיאטרלי ורגשי.`;
+
+            try {
+                const res = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': apiKey,
+                        'anthropic-version': '2023-06-01',
+                        'anthropic-dangerous-direct-browser-access': 'true',
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-6',
+                        max_tokens: 1024,
+                        messages: [{ role: 'user', content: prompt }],
+                    }),
+                });
+                const data = await res.json();
+                if (data.error) throw new Error(data.error.message);
+                outputEl.textContent = data.content?.[0]?.text || '';
+                outputEl.classList.add('visible');
+            } catch (err) {
+                outputEl.textContent = 'שגיאה: ' + err.message;
+                outputEl.classList.add('visible');
+            } finally {
+                loadingEl.classList.remove('visible');
+                btn.disabled = false;
+            }
+        }
+
+        // ── Render steps ─────────────────────────────────────────────
         function renderSteps() {
             const container = document.getElementById('steps-container');
             const progress = loadProgress();
@@ -369,6 +730,11 @@
                             <textarea class="notes-area" placeholder="כתבו כאן את ההערות, התובנות והרגשות שלכם..."
                                 data-step="${stepNum}"
                                 oninput="saveNotes(this)">${stepProgress.notes || ''}</textarea>
+                            <button class="btn-dialogue" onclick="generateDialogue(${stepNum}, this)">
+                                🎭 צור דיאלוג לדמות
+                            </button>
+                            <div class="dialogue-loading" id="loading-${stepNum}">הדמות חושבת...</div>
+                            <div class="dialogue-output" id="dialogue-${stepNum}"></div>
                             <button class="btn-complete" onclick="toggleComplete(${stepNum}, this)">
                                 ${stepProgress.completed ? 'הושלם &#10003;' : 'סמן כהושלם'}
                             </button>
@@ -382,8 +748,7 @@
         }
 
         function toggleStep(header) {
-            const card = header.parentElement;
-            card.classList.toggle('open');
+            header.parentElement.classList.toggle('open');
         }
 
         function toggleComplete(stepNum, btn) {
@@ -391,10 +756,8 @@
             if (!progress[stepNum]) progress[stepNum] = { completed: false, notes: '' };
             progress[stepNum].completed = !progress[stepNum].completed;
             saveProgress(progress);
-
             const card = btn.closest('.step-card');
             const numberEl = card.querySelector('.step-number');
-
             if (progress[stepNum].completed) {
                 card.classList.add('completed');
                 btn.textContent = 'הושלם \u2713';
@@ -404,7 +767,6 @@
                 btn.textContent = 'סמן כהושלם';
                 numberEl.textContent = stepNum;
             }
-
             updateProgressBar(progress);
         }
 
@@ -416,7 +778,9 @@
             saveProgress(progress);
         }
 
+        // ── Init ──────────────────────────────────────────────────────
         renderSteps();
+        updateMeetingBtn();
     </script>
 </body>
 </html>
